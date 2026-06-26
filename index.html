@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>大평고 SOS · 6/27 연극관람 선호 조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --ink:#15121C; --ink-2:#1D1828; --line:#322B44;
+    --text:#EEEAF5; --muted:#9C95AE;
+    --spot:#7C5CFF; --spot-deep:#6241F5; --gold:#F2C14E; --green:#30AB62;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+    background:radial-gradient(120% 60% at 50% -10%, rgba(124,92,255,.18), transparent 60%), var(--ink);
+    color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding:0 15px calc(env(safe-area-inset-bottom) + 40px);
+    word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .wrap{max-width:600px;margin:0 auto}
+  header{padding:32px 4px 20px;text-align:center}
+  .eyebrow{
+    font-family:"Playfair Display",serif;font-style:italic;font-size:13px;
+    letter-spacing:.04em;color:var(--gold);display:inline-flex;gap:8px;align-items:center;margin-bottom:14px;
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:20px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .eyebrow::after{transform:scaleX(-1)}
+  h1{font-size:clamp(25px,7vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+  h1 .hanja{color:#fff;text-shadow:0 0 24px rgba(124,92,255,.5)}
+  h1 .sos{color:var(--gold)}
+  .sub{color:var(--muted);font-size:14px;margin:13px auto 0;max-width:30em;text-wrap:pretty}
+  .sub b{color:var(--text);font-weight:600}
+  .plan{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .plan span{font-size:12px;color:var(--text);background:var(--ink-2);border:1px solid var(--line);
+    padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .plan span b{color:var(--gold);font-weight:700}
+  .mychoices{color:var(--gold)!important;border-color:rgba(242,193,78,.45)!important;font-weight:700}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#241F32;border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600;
+    padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:84vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .leader{
+    margin:20px 0 24px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,rgba(124,92,255,.14),rgba(124,92,255,.03));
+    padding:13px 15px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;
+  }
+  .leader::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 120% at var(--lx,20%) -20%, rgba(124,92,255,.28), transparent 55%);
+    transition:all .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .leader .spot{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 35%,#fff,var(--gold) 70%);box-shadow:0 0 22px rgba(242,193,78,.6);font-size:19px}
+  .leader .info{flex:1;min-width:0}
+  .leader .label{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .leader .name{font-size:16px;font-weight:800;line-height:1.25}
+  .leader .count{font-size:12px;color:var(--muted);margin-top:2px}
+  .leader .count b{color:var(--text)}
+  .card{display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:var(--ink-2);margin-bottom:13px;position:relative;
+    opacity:0;transform:translateY(14px);animation:rise .5s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .card.lead{border-color:rgba(242,193,78,.55);box-shadow:0 0 0 1px rgba(242,193,78,.22),0 14px 38px -18px rgba(242,193,78,.4)}
+  .poster{position:relative;flex:none;width:118px;align-self:stretch;overflow:hidden;background:var(--g)}
+  .poster .art{position:absolute;inset:0;padding:13px 11px;display:flex;flex-direction:column;color:#fff;background:var(--g)}
+  .poster .art::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 50% at 50% -8%,rgba(255,255,255,.32),transparent 60%);mix-blend-mode:screen}
+  .poster .art .num{position:absolute;right:6px;bottom:-10px;font-family:"Playfair Display",serif;font-weight:800;font-size:76px;line-height:1;color:rgba(255,255,255,.16)}
+  .poster .art .ph{font-size:9px;letter-spacing:.16em;font-weight:700;opacity:.85;z-index:1}
+  .poster .art .pt{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.16;z-index:1;margin-top:4px;text-shadow:0 1px 0 rgba(0,0,0,.22)}
+  .poster .art .pg{font-size:11px;font-weight:700;margin-top:auto;opacity:.92;z-index:1}
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:var(--g)}
+  .poster .rank{position:absolute;top:7px;left:7px;z-index:4;min-width:34px;height:22px;padding:0 7px;border-radius:999px;
+    display:none;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;
+    color:#fff;background:rgba(21,18,28,.78);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px);
+    font-variant-numeric:tabular-nums}
+  .poster .rank.top{color:#15121C;background:linear-gradient(180deg,#FFE08A,var(--gold));border-color:rgba(255,255,255,.5);box-shadow:0 2px 10px rgba(242,193,78,.5)}
+  .card.lead .poster::before{content:"";position:absolute;top:6px;left:7px;right:7px;height:6px;border-radius:6px;z-index:3;
+    background-image:radial-gradient(circle,var(--gold) 36%,transparent 38%);background-size:12px 6px;background-repeat:repeat-x;
+    animation:blink 1.6s steps(2) infinite}
+  @keyframes blink{50%{opacity:.4}}
+  .body{flex:1;min-width:0;padding:14px 14px 13px;display:flex;flex-direction:column}
+  .tagrow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;background:var(--g);white-space:nowrap}
+  .star{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
+  .star .n{color:var(--text)}
+  .btitle{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+  .reason{font-size:12.5px;color:#C9C2DA;margin-top:6px;flex:1;text-wrap:pretty}
+  .meta{font-size:11px;color:var(--muted);margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .meta span{background:#241F32;border:1px solid var(--line);padding:2px 8px;border-radius:7px;white-space:nowrap}
+  .meta .when{color:var(--gold);border-color:rgba(242,193,78,.4)}
+  .vote{margin-top:12px;display:flex;align-items:center;gap:9px}
+  .bar{flex:1;height:7px;border-radius:99px;background:#241F32;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--spot-deep),var(--spot));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .pct{font-size:11px;color:var(--muted);width:32px;text-align:right;font-variant-numeric:tabular-nums}
+  .vbtn{flex:none;border:1px solid var(--line);background:#241F32;color:var(--text);font-family:inherit;
+    font-size:13px;font-weight:700;padding:9px 13px;border-radius:11px;cursor:pointer;
+    transition:transform .12s,background .2s,border-color .2s;display:flex;align-items:center;gap:6px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .vbtn:hover{border-color:var(--spot)}
+  .vbtn:active{transform:scale(.95)}
+  .vbtn .vc{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .vbtn.mine{background:var(--spot-deep);border-color:var(--spot-deep);color:#fff}
+  .vbtn.mine .vc{color:rgba(255,255,255,.85)}
+  .vbtn.bump{animation:bump .35s}
+  @keyframes bump{40%{transform:scale(1.08)}}
+  footer{margin-top:22px;border-top:1px solid var(--line);padding:18px 4px 0;color:var(--muted);font-size:12.5px}
+  .fnote{display:flex;gap:9px;margin-bottom:10px}
+  .fnote .k{color:var(--gold);font-weight:700;flex:none}
+  .fnote b{color:var(--text);font-weight:600}
+  .ftools{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11.5px;gap:10px}
+  .reset{background:none;border:none;color:#6b6480;font-family:inherit;font-size:11.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .reset:hover{color:var(--muted)}
+  .sync{display:flex;align-items:center;gap:6px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .dot.off{background:#6b6480;box-shadow:none}
+  @media (min-width:540px){
+    .poster{width:158px}
+    .poster .art .pt{font-size:24px}
+    .body{padding:17px}
+    .btitle{font-size:19px}
+    .reason{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">대학로 · 6월 27일 토요일</div>
+    <h1><span class="hanja">大평고</span> <span class="sos">SOS</span><br>6/27 연극관람 선호 조사</h1>
+    <p class="sub">숙소에서 <b>다 걸어가는 거리</b>야. 끌리는 작품에 투표하면, 제일 표 많은 걸로 같이 예매할게. <b>한 사람당 최대 2표</b> 🎭</p>
+    <div class="plan">
+      <span>🕒 <b>15:00</b> 숙소 집결</span>
+      <span>🎟️ <b>오후 4시 이후</b> 회차</span>
+      <span>👥 9명+</span>
+      <span class="mychoices" id="mychoices">🗳️ 내 선택 0/2</span>
+    </div>
+  </header>
+  <div class="leader" id="leader">
+    <div class="spot">🎯</div>
+    <div class="info">
+      <div class="label">지금 1위</div>
+      <div class="name" id="leadName">아직 투표 전</div>
+      <div class="count" id="leadCount">버튼을 눌러 첫 표를 던져줘</div>
+    </div>
+  </div>
+  <main id="list"></main>
+  <footer>
+    <div class="fnote"><span class="k">투표</span><div>이 링크를 받은 사람 모두 한 표씩. 누르면 <b>실시간 합산</b>되고, 다시 누르면 변경·취소돼요.</div></div>
+    <div class="fnote"><span class="k">회차</span><div>표시된 시간은 <b>토요일 16시 이후 가장 빠른 시작</b> 회차예요(예매처 기준 변동 가능). 정확한 시간·잔여석은 인터파크·타임티켓·예스24에서 확인!</div></div>
+    <div class="fnote"><span class="k">가격</span><div>대체로 <b>1.3만~1.6만원</b>(타임세일 기준). 9명이면 <b>단체 할인</b> 가능 → 같은 회차로 묶어서 예매하자.</div></div>
+    <div class="ftools">
+      <span class="sync" id="sync"><span class="dot" id="dot"></span><span id="syncTxt">실시간 투표 연결됨</span></span>
+      <button class="reset" id="reset">투표 초기화</button>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script type="module">
+const SB_URL="https://fmudqapruoppzlfhoxde.supabase.co";
+const SB_KEY="sb_publishable_DK5JRH0metIv0wwNr4JIYw_teKPHI2X";
+const TABLE="play_poll_votes";
+const MAX_PICK=2;
+const PLAYS=[
+  {id:"kill", n:1, t:"죽여주는 이야기", g:"블랙코미디", grad:"linear-gradient(150deg,#D7263D,#7A0B1B)",
+   img:"cdn.mhns.co.kr/news/thumbnail/202501/706084_811210_656_v150.jpg",
+   ven:"지인시어터", rate:"4.9", meta:["예매 1위","리뷰 9,900+","토 16:30 회차"],
+   reason:"타임티켓 연극 인기 1위·리뷰 9,900건의 대학로 최강 스테디셀러. 죽음 같은 무거운 소재도 빵 터지게 푸는 18년 차 블랙코미디라, 취향 안 타고 다 같이 웃기 좋아."},
+  {id:"beauty", n:2, t:"뷰티풀 라이프", g:"휴먼코미디", grad:"linear-gradient(150deg,#E8A33D,#7A4A0B)",
+   img:"d1x9f5mf11b8gz.cloudfront.net/class/20250319/95fa63da-b964-47f3-ad49-65063b6c06be.jpg",
+   ven:"JTN아트홀 4관", rate:"4.9", meta:["예매 2위","평점·재관람 1위","토 17:30 회차"],
+   reason:"대학로 예매처 평점·재관람률 1위의 휴먼코미디. 한 부부의 일생을 거슬러 올라가며 웃다가 울게 만드는 2인극이라, 부부 이야기지만 감동 중심이라 친구끼리 봐도 무난해."},
+  {id:"hand", n:3, t:"한뼘사이", g:"로맨스코미디", grad:"linear-gradient(150deg,#E84C8A,#7A1245)",
+   img:"fntoday.co.kr/news/photo/202506/353139_265987_2956.png",
+   ven:"라온아트홀", rate:"4.9", meta:["예매 3위","커플 선호 1위","토 16:10 회차"],
+   reason:"예매 인기 상위권의 대학로 대표 로코로 완성도는 확실해. 다만 ‘커플 선호 1위’로 굳어진 데이트용이라, 친구끼리 보면 설레는 결이 살짝 애매할 수 있어."},
+  {id:"office", n:4, t:"사내연애 보고서", g:"로맨스코미디", grad:"linear-gradient(150deg,#1B998B,#0A463F)",
+   img:"fntoday.co.kr/news/photo/202506/353139_265990_3234.png",
+   ven:"제나아트홀", rate:"4.8", meta:["예매 4위","개막 동시 매진","토 17:50 회차"],
+   reason:"개막과 동시에 매진된 다크호스. 재미·감동·로맨스를 다 챙겼지만, 사내연애·커플 코드가 중심이라 친구 모임에선 분위기가 갈릴 수 있어."},
+  {id:"o530", n:5, t:"오백에 삼십", g:"코믹서스펜스", grad:"linear-gradient(150deg,#8B5CF6,#3B1E7A)",
+   img:"newssquall.com/imgdata/newssquall_com/202605/2026052028344237.jpg",
+   ven:"JTN아트홀 3관", rate:"4.8", meta:["예매 5위","리뷰 1,200+","토 16:00 회차"],
+   reason:"보증금 500·월세 30 ‘돼지빌라’ 청춘들의 생계형 코미디. 의문의 사건까지 얽힌 코믹 서스펜스라, 커플 코드 없이 친구끼리 정신없이 웃기 좋아."},
+  {id:"soap", n:6, t:"비누향기", g:"힐링코미디", grad:"linear-gradient(150deg,#6C8AE4,#2E3E86)",
+   img:"fntoday.co.kr/news/photo/202506/353139_265988_3141.png",
+   ven:"서연아트홀", rate:"4.8", meta:["누적 50만 관객","전 연령","토 18:00 회차"],
+   reason:"누적 관객 50만의 입소문 힐링 코미디. 옛날 휴대폰으로 1997년과 통화가 된다면? 10대부터 50대까지 두루 만족해, 취향·연령이 섞인 친구 모임에 무난하게 잘 맞아."},
+];
+let sb=null, online=false;
+async function connect(){
+  try{ const m=await import("https://esm.sh/@supabase/supabase-js@2");
+    sb=m.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:5}}}); }
+  catch(e){ sb=null; }
+}
+function getVoter(){
+  try{
+    let v=localStorage.getItem("daepyeonggo_voter");
+    if(!v){ v="v_"+Math.random().toString(36).slice(2)+Date.now().toString(36); localStorage.setItem("daepyeonggo_voter",v); }
+    return v;
+  }catch(e){ if(!window.__vid){window.__vid="v_"+Math.random().toString(36).slice(2);} return window.__vid; }
+}
+const VOTER=getVoter();
+let votes={}, myVotes=new Set();
+const $=s=>document.querySelector(s);
+const total=()=>Object.values(votes).reduce((a,b)=>a+b,0);
+function leaderId(){let best=null,max=-1;for(const p of PLAYS){const c=votes[p.id]||0;if(c>max){max=c;best=p.id;}}return total()>0?best:null;}
+let toastTimer=null;
+function toast(msg){
+  const el=$("#toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1900);
+}
+async function fetchTally(){
+  if(!sb) return;
+  const {data,error}=await sb.from(TABLE).select("voter_id,choice");
+  if(error){ online=false; return; }
+  online=true;
+  const tally={}; const mine=new Set();
+  for(const r of data){ tally[r.choice]=(tally[r.choice]||0)+1; if(r.voter_id===VOTER) mine.add(r.choice); }
+  votes=tally; myVotes=mine;
+}
+function buildCards(){
+  const list=$("#list");list.innerHTML="";
+  PLAYS.forEach((p,i)=>{
+    const el=document.createElement("article");
+    el.className="card";el.style.setProperty("--g",p.grad);el.style.animationDelay=(i*60)+"ms";
+    el.innerHTML=`
+      <div class="poster">
+        <div class="art">
+          <div class="ph">PLAYBILL · 대학로</div>
+          <div class="pt">${p.t}</div>
+          <div class="pg">${p.g}</div>
+          <div class="num">${p.n}</div>
+        </div>
+        <img class="ph-img" alt="${p.t} 포스터" loading="lazy" referrerpolicy="no-referrer"
+             src="https://images.weserv.nl/?url=ssl:${p.img}&w=440&h=600&fit=cover&output=webp&q=82"
+             data-raw="https://${p.img}"
+             onerror="if(!this.dataset.f){this.dataset.f='1';this.src=this.dataset.raw;}else{this.style.display='none';}">
+        <div class="rank" data-rank="${p.id}"></div>
+      </div>
+      <div class="body">
+        <div class="tagrow"><span class="chip">${p.g}</span><span class="star">★ <span class="n">${p.rate}</span></span></div>
+        <div class="btitle">${p.n}. ${p.t}</div>
+        <div class="reason">${p.reason}</div>
+        <div class="meta"><span>${p.ven}</span>${p.meta.map(m=>`<span class="${m.includes('회차')?'when':''}">${m}</span>`).join("")}</div>
+        <div class="vote">
+          <div class="bar"><i data-bar="${p.id}"></i></div>
+          <span class="pct" data-pct="${p.id}">0%</span>
+          <button class="vbtn" data-vote="${p.id}"><span class="lab">투표</span> <span class="vc" data-vc="${p.id}">0</span></button>
+        </div>
+      </div>`;
+    list.appendChild(el);
+  });
+  list.addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(b)castVote(b.dataset.vote,b);});
+}
+function paint(){
+  const t=total(),lead=leaderId();
+  const order=[...PLAYS].sort((a,b)=>(votes[b.id]||0)-(votes[a.id]||0));
+  const rankMap={};order.forEach((p,i)=>rankMap[p.id]=i+1);
+  PLAYS.forEach(p=>{
+    const c=votes[p.id]||0,pct=t?Math.round(c/t*100):0;
+    $(`[data-bar="${p.id}"]`).style.width=pct+"%";
+    $(`[data-pct="${p.id}"]`).textContent=pct+"%";
+    $(`[data-vc="${p.id}"]`).textContent=c;
+    const rk=$(`[data-rank="${p.id}"]`);
+    if(t>0){rk.style.display="flex";rk.textContent=(rankMap[p.id]===1?"👑 ":"")+rankMap[p.id]+"위";rk.classList.toggle("top",rankMap[p.id]===1);}
+    else{rk.style.display="none";}
+    const btn=$(`[data-vote="${p.id}"]`),mine=myVotes.has(p.id);
+    btn.classList.toggle("mine",mine);
+    btn.querySelector(".lab").textContent=mine?"✓ 선택":"투표";
+    btn.closest(".card").classList.toggle("lead",lead===p.id);
+  });
+  $("#mychoices").textContent=`🗳️ 내 선택 ${myVotes.size}/${MAX_PICK}`;
+  if(lead){const p=PLAYS.find(x=>x.id===lead);
+    $("#leadName").textContent=`${p.n}. ${p.t}`;
+    $("#leadCount").innerHTML=`<b>${votes[lead]||0}표</b> · 전체 ${t}표 참여 중`;
+    $("#leader").style.setProperty("--lx",(12+PLAYS.indexOf(p)*15)+"%");
+  }else{$("#leadName").textContent="아직 투표 전";$("#leadCount").textContent="끌리는 작품에 투표해줘 (최대 2개)";}
+  const dot=$("#dot"),st=$("#syncTxt");
+  if(online){dot.classList.remove("off");st.textContent="실시간 투표 연결됨";}
+  else{dot.classList.add("off");st.textContent="투표 집계 준비 중";}
+}
+async function castVote(id,btn){
+  btn.classList.remove("bump");void btn.offsetWidth;btn.classList.add("bump");
+  const has=myVotes.has(id);
+  if(!has && myVotes.size>=MAX_PICK){ toast("최대 2개까지 선택할 수 있어요. 바꾸려면 선택한 작품을 먼저 눌러 해제!"); return; }
+  if(!sb){
+    if(has){votes[id]=Math.max(0,(votes[id]||0)-1);myVotes.delete(id);}
+    else{votes[id]=(votes[id]||0)+1;myVotes.add(id);}
+    paint();return;
+  }
+  try{
+    if(has){ await sb.from(TABLE).delete().eq("voter_id",VOTER).eq("choice",id); myVotes.delete(id); }
+    else{ await sb.from(TABLE).upsert({voter_id:VOTER,choice:id,updated_at:new Date().toISOString()},{onConflict:"voter_id,choice"}); myVotes.add(id); }
+    await fetchTally();
+  }catch(e){ online=false; }
+  paint();
+}
+function subscribe(){
+  if(!sb) return;
+  sb.channel("poll_rt")
+    .on("postgres_changes",{event:"*",schema:"public",table:TABLE},async()=>{ await fetchTally(); paint(); })
+    .subscribe();
+}
+async function init(){
+  buildCards(); paint();
+  await connect();
+  await fetchTally(); paint();
+  subscribe();
+  setInterval(async()=>{ await fetchTally(); paint(); }, 8000);
+  $("#reset").addEventListener("click",async()=>{
+    if(!confirm("모든 사람의 투표를 초기화할까요? (되돌릴 수 없어요)"))return;
+    try{ if(sb) await sb.from(TABLE).delete().gte("updated_at","2000-01-01"); }catch(e){}
+    myVotes=new Set(); await fetchTally(); paint();
+  });
+}
+init();
+</script>
+</body>
+</html>
