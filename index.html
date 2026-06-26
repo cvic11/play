@@ -314,6 +314,8 @@ async function init(){
   subscribe();
   setInterval(async()=>{ await fetchTally(); paint(); }, 8000);
   $("#reset").addEventListener("click",async()=>{
+    const _pw=prompt('투표를 초기화하려면 비밀번호를 입력하세요');
+    if(_pw!=='1103'){ if(_pw!==null) alert('비밀번호가 올바르지 않습니다.'); return; }
     if(!confirm("모든 사람의 투표를 초기화할까요? (되돌릴 수 없어요)"))return;
     try{ if(sb) await sb.from(TABLE).delete().gte("updated_at","2000-01-01"); }catch(e){}
     myVotes=new Set(); await fetchTally(); paint();
